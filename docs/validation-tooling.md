@@ -130,7 +130,7 @@ Every tool uses a fixed absolute executable, literal arguments and a finite dead
 
 ## Stimulus manifest wire schema
 
-The repository hosts the `groundtruth_stimulus.manifest.v1` wire schema under `schemas/`, byte for byte as its reviewed design, together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the manifest's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A stimulus manifest file is checked with:
+The repository hosts the `groundtruth_stimulus.manifest.v1` wire schema under `schemas/` as its reviewed design, with its identifier and its reference to the EMT manifest in the `urn:gotm:schema:` namespace (the design carries the draft prefix `urn:gotm:design:`; nothing else differs), together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the manifest's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A stimulus manifest file is checked with:
 
     .venv/bin/python tools/manifest_schema.py groundtruth_stimulus.manifest.v1 manifest.json
 

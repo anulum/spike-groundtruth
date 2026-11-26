@@ -12,8 +12,8 @@ The schema is ``groundtruth_stimulus.manifest.v1``.
 The schema refers to one external resource, the claims part of the EVIDENCE-MANIFEST-TOOLKIT
 manifest schema. This repository's Python range cannot install that package, so it carries one
 copy of the manifest schema, taken from the toolkit's main ``079b476``. Both files are pinned by
-SHA-256 and checked before use. The stimulus schema names the EMT manifest by its design identifier,
-``urn:gotm:design:evidence_manifest_toolkit.manifest.v1``; the registry binds exactly that
+SHA-256 and checked before use. The stimulus schema names the EMT manifest by that schema's own
+``$id``, ``urn:gotm:schema:evidence_manifest_toolkit.manifest.v1``; the registry binds exactly that
 identifier to the pinned copy and holds nothing else, so every reference resolves offline and an
 unknown one is refused, never fetched.
 
@@ -44,8 +44,8 @@ from referencing import Registry
 from referencing.jsonschema import DRAFT202012, Schema
 
 SCHEMA_ID: Final = "groundtruth_stimulus.manifest.v1"
-SCHEMA_SHA256: Final = "f648a22a0071f586e7c7ba0397a786fff0f842d7191cf083fd983831790282fe"
-EMT_SCHEMA_URI: Final = "urn:gotm:design:evidence_manifest_toolkit.manifest.v1"
+SCHEMA_SHA256: Final = "78ecd5855254205deff8ddf35c8bf7e119b38fa149b84730eabfd1772e3bd9d3"
+EMT_SCHEMA_URI: Final = "urn:gotm:schema:evidence_manifest_toolkit.manifest.v1"
 EMT_SCHEMA_SHA256: Final = "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d"
 ROOT: Final = Path(__file__).resolve().parents[1]
 SCHEMA_RELATIVE: Final = Path("schemas") / f"{SCHEMA_ID}.schema.json"

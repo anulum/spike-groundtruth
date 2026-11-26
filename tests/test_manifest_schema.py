@@ -13,6 +13,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -133,7 +134,7 @@ def test_both_schema_files_are_the_pinned_bytes() -> None:
     emt = EMT_SCHEMA_PATH.read_bytes()
     assert hashlib.sha256(stimulus).hexdigest() == SCHEMA_SHA256
     assert hashlib.sha256(emt).hexdigest() == EMT_SCHEMA_SHA256
-    assert json.loads(stimulus)["$id"] == f"urn:gotm:design:{SCHEMA_ID}"
+    assert json.loads(stimulus)["$id"] == f"urn:gotm:schema:{SCHEMA_ID}"
     assert EMT_SCHEMA_URI + "#/properties/claims" in stimulus.decode("utf-8")
     assert "claims" in json.loads(emt)["properties"]
 
@@ -504,3 +505,21 @@ def test_the_tool_runs_as_a_program(tmp_path: Path) -> None:
     )
     assert result.returncode == EXIT_VALID, result.stderr
     assert json.loads(result.stdout)["valid"] is True
+
+
+def test_the_hosted_schema_is_its_reviewed_design_under_the_schema_namespace() -> None:
+    """Restoring the draft prefix restores the reviewed design's bytes, and nothing else differs."""
+    hosted = SCHEMA_PATH.read_bytes()
+    design = hosted.replace(b"urn:gotm:schema:", b"urn:gotm:design:")
+    assert design != hosted
+    assert (
+        hashlib.sha256(design).hexdigest()
+        == "f648a22a0071f586e7c7ba0397a786fff0f842d7191cf083fd983831790282fe"
+    )
+
+
+def test_every_reference_target_is_a_pinned_dependency_id() -> None:
+    """Each ``$ref`` is local or names the pinned EMT copy by its own ``$id`` (EMT's binding rule)."""
+    references = re.findall(r'"\$ref": "([^"]+)"', SCHEMA_PATH.read_text(encoding="utf-8"))
+    external = {ref.split("#", 1)[0] for ref in references if not ref.startswith("#")}
+    assert external == {json.loads(EMT_SCHEMA_PATH.read_bytes())["$id"]} == {EMT_SCHEMA_URI}
