@@ -413,11 +413,16 @@ def validate_manifest(
     Raises
     ------
     ValueError
-        If a bound is not positive or loosens the default; no input raises.
+        If a bound is a boolean, not positive or loosens the default; no input raises.
     SchemaUnavailableError
         If a pinned schema is missing or altered.
     """
-    if not 0 < max_bytes <= MAX_BYTES or not 0 < max_depth <= MAX_DEPTH:
+    if (
+        isinstance(max_bytes, bool)
+        or isinstance(max_depth, bool)
+        or not 0 < max_bytes <= MAX_BYTES
+        or not 0 < max_depth <= MAX_DEPTH
+    ):
         raise ValueError("the bounds may only be tightened")
     validator = _validator(root)
     if len(data) > max_bytes:
@@ -446,7 +451,8 @@ def main(argv: Sequence[str] | None = None, stdout: TextIO | None = None, root: 
     """Validate one stimulus manifest file and print the outcome as canonical JSON.
 
     Every outcome, an error included, is one canonical JSON object in authored words. There is no
-    help option, so nothing else is ever printed.
+    help option, so nothing else is ever printed. At most one byte more than ``MAX_BYTES`` is read,
+    so a larger file is refused without being read whole.
 
     Parameters
     ----------
@@ -476,7 +482,8 @@ def main(argv: Sequence[str] | None = None, stdout: TextIO | None = None, root: 
         _emit(out, {"error": "unknown schema id"})
         return EXIT_USAGE
     try:
-        data = cast(Path, arguments.file).read_bytes()
+        with cast(Path, arguments.file).open("rb") as handle:
+            data = handle.read(MAX_BYTES + 1)
     except OSError:
         _emit(out, {"error": "the manifest file cannot be read"})
         return EXIT_USAGE
