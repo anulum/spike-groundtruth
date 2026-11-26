@@ -3256,7 +3256,7 @@
           "kind": "sdist"
         }
       ],
-      "role": "transitive development dependency",
+      "role": "direct development tool",
       "license_expression": "MIT",
       "license_basis": "Own installed licence text equals the exact previously reviewed source text; own metadata, RECORD, actual installer, exact-version primary PyPI artifacts and full own hash lock observed independently."
     },

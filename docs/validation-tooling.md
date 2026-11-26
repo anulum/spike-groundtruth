@@ -128,6 +128,26 @@ Every tool uses a fixed absolute executable, literal arguments and a finite dead
 
 ::: groundtruth_validation.preflight_cli.preflight_main
 
+## Stimulus manifest wire schema
+
+The repository hosts the `groundtruth_stimulus.manifest.v1` wire schema under `schemas/`, byte for byte as its reviewed design, together with a pinned copy of the EVIDENCE-MANIFEST-TOOLKIT manifest schema that the manifest's claims refer to (`schemas/vendor/`). Both files are checked against their SHA-256 pins before use, and every reference resolves offline. A stimulus manifest file is checked with:
+
+    .venv/bin/python tools/manifest_schema.py groundtruth_stimulus.manifest.v1 manifest.json
+
+It prints exactly one canonical JSON object (sorted members, no insignificant space, ASCII) and exits 0 when the manifest is structurally admissible, 1 with the located issues when it is not, 2 on a usage error and 3 when a pinned schema is missing or altered. There is no help option, so nothing else is printed.
+
+Each issue has an RFC 6901 pointer into the manifest, a keyword and an authored message; no parser or library text and no text from the manifest reaches a message. Input that is not strict, bounded JSON is one issue at the root, with the keyword `json` (not UTF-8, not exactly one JSON value, a repeated member name, NaN or Infinity, a lone surrogate) or `limit` (more than 4 MiB, nesting deeper than 64, an integer outside the IEEE 754 safe range, a number outside the binary64 range). A schema failure names its keyword and its keyword path through the pinned schemas: the path starts at the stimulus schema's root and, where it meets a reference, continues at the referenced location without a token for the reference. A missing required member is named from the schema. A caller of `validate_manifest` may tighten the byte and depth bounds but never loosen them, and no input makes it raise.
+
+The schemas and the validator live at the repository root (`schemas/`, `tools/`) because this repository has no installable package; a repository with a package keeps its schemas inside the package instead.
+
+Structural admission is not acceptance: the generator, parameters, ground truth and claims still need the stimulus generator's domain implementation, which does not exist yet.
+
+::: manifest_schema.validate_manifest
+
+::: manifest_schema.SchemaIssue
+
+::: manifest_schema.main
+
 ## Shared command and protocol interfaces
 
 ::: groundtruth_validation.inputs.parse_json
