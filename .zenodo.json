@@ -1,5 +1,5 @@
 {
-  "title": "SPIKE-GROUNDTRUTH",
+  "title": "SC NEUROMORPHIC COMPUTING SYSTEMS Spike Ground Truth",
   "upload_type": "software",
   "description": "Local repository validation tooling and architecture for synthetic event-vision, audio and industrial-control stimuli. No generator runtime, domain qualification or release is declared.",
   "creators": [
