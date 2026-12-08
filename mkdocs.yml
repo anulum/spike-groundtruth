@@ -17,6 +17,7 @@ theme:
 copyright: Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
 nav:
   - Overview: index.md
+  - Group and project map: ecosystem.md
   - Validation tooling: validation-tooling.md
   - Architecture: ARCHITECTURE.md
   - Trust boundaries: THREAT_MODEL.md
