@@ -17,7 +17,7 @@ from groundtruth_validation.inputs import read_file, read_json
 from groundtruth_validation.report import Finding, Refusal, Report
 from groundtruth_validation.yaml_input import read_yaml
 
-POLICY_SHA256 = "cd7eedb5fd9c7d7f596d60c49f1eefaac72540911841446adedc87d0d1ec7bd2"
+POLICY_SHA256 = "47578a60c62626a3c7a692ee44f4d0196dff23ea12111df3096f6550a3e44ecc"
 
 
 def _mapping(value: object) -> dict[str, object]:
