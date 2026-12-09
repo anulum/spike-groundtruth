@@ -30,7 +30,7 @@ or service that could be deployed or sold. Each status below is either `implemen
 | OpenSSF Best Practices | implements | [project 17708](https://www.bestpractices.dev/projects/17708), passing level |
 | OpenSSF Scorecard (published results) | planned | repository-level; introduced in the current practice waves |
 | SLSA build provenance | planned | with the first built distribution |
-| Semantic Versioning | planned | with the first versioned release |
+| Semantic Versioning | implements | first release `v0.1.0`, archived under [10.5281/zenodo.24993234](https://doi.org/10.5281/zenodo.24993234) |
 | PEP 621 package metadata | planned | with the first package |
 | CodeMeta | planned | repository-level; introduced in the current practice waves |
 

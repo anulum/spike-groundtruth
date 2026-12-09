@@ -26,6 +26,7 @@ from groundtruth_validation.documentation import (
 from tests.native_process import run_isolated
 
 REPOSITORY = Path(__file__).resolve().parents[1]
+ARCHIVE_DOI = "10.5281/zenodo.24993234"
 
 
 def test_actual_strict_native_documentation_through_cli() -> None:
@@ -177,3 +178,15 @@ def test_any_other_shields_image_is_refused(tmp_path: Path, image: str) -> None:
     """Refuse every shields image other than the three exact support badges."""
     (tmp_path / "index.md").write_text(f"# Index\n\n![badge]({image})\n")
     assert "docs.external" in {item.code for item in inspect_markdown(tmp_path, "index.md")}
+
+
+@pytest.mark.parametrize(
+    ("doi", "refused"),
+    [(ARCHIVE_DOI, False), (ARCHIVE_DOI + "0", True), ("10.5281/zenodo.1", True)],
+    ids=["archive", "longer", "other"],
+)
+def test_only_the_archived_release_doi_is_earned(tmp_path: Path, doi: str, refused: bool) -> None:
+    """Accept the concept DOI of the archived release and refuse every other DOI."""
+    (tmp_path / "index.md").write_text("# Index\n\n[Archive](https://doi.org/" + doi + ")\n")
+    codes = {item.code for item in inspect_markdown(tmp_path, "index.md")}
+    assert ("docs.external" in codes) is refused

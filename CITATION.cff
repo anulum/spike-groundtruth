@@ -20,3 +20,13 @@ contact:
   - family-names: Šotek
     given-names: Miroslav
     email: protoscience@anulum.li
+version: 0.1.0
+date-released: 2026-12-09
+doi: 10.5281/zenodo.24993234
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24993234
+    description: All versions of the archived source.
+  - type: doi
+    value: 10.5281/zenodo.24993235
+    description: The archived source of v0.1.0.

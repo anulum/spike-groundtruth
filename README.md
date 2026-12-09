@@ -20,6 +20,7 @@ SPIKE-GROUNDTRUTH — repository governance and provenance
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/spike-groundtruth)](https://api.reuse.software/info/github.com/anulum/spike-groundtruth)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17708/badge)](https://www.bestpractices.dev/projects/17708)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24993234.svg)](https://doi.org/10.5281/zenodo.24993234)
 
 SPIKE-GROUNDTRUTH defines the boundary for reproducible synthetic event-vision, audio and industrial-control stimuli with explicit model truth. The current implementation provides repository validation tooling. Generators, independent truth checks, container output, quality integration and whole-byte regeneration are planned; no stimulus-generation package or qualified scientific capability is installed.
 
@@ -48,7 +49,7 @@ Read [validation](VALIDATION.md), [architecture](ARCHITECTURE.md), [contribution
 
 ## Licence and contact
 
-AGPL-3.0-or-later applies; see [LICENSE](LICENSE) and [NOTICE](NOTICE.md). Commercial licensing is available through [ANULUM](https://www.anulum.li), protoscience@anulum.li. No hosted repository, deployment, release, badge, DOI or certification is asserted by this local source tree.
+AGPL-3.0-or-later applies; see [LICENSE](LICENSE) and [NOTICE](NOTICE.md). Commercial licensing is available through [ANULUM](https://www.anulum.li), protoscience@anulum.li. No hosted repository, deployment or certification is asserted by this local source tree.
 
 <!-- standards:start -->
 <!-- tier0v2:hand-written pending-regeneration -->

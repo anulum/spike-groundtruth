@@ -27,6 +27,10 @@ SUPPORT_BADGE_IMAGES = frozenset(
         "https://img.shields.io/badge/License-AGPL_v3-blue.svg",
     }
 )
+# The archived v0.1.0 release has a Zenodo concept DOI (all versions). Its resolver link is the
+# one DOI the public documents may cite; every other DOI stays an unearned public-service identity.
+ARCHIVE_DOI_LINK = "https://doi.org/10.5281/zenodo.24993234"
+EARNED_REFERENCES = SUPPORT_BADGE_IMAGES | frozenset({ARCHIVE_DOI_LINK})
 
 
 class References(HTMLParser):
@@ -136,7 +140,7 @@ def inspect_markdown(root: Path, relative: str) -> list[Finding]:
             try:
                 parts = urlsplit(reference)
                 if parts.scheme or parts.netloc:
-                    if reference not in SUPPORT_BADGE_IMAGES and (
+                    if reference not in EARNED_REFERENCES and (
                         parts.scheme not in ("https", "http", "mailto")
                         or any(host in parts.netloc for host in ("shields.io", "doi.org"))
                     ):
