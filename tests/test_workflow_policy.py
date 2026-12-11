@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -170,3 +171,98 @@ def test_workflow_resource_bounds(workflow_repository: Path) -> None:
     assert "workflow.size" in {
         item.code for item in validate_workflows(workflow_repository).findings
     }
+
+
+def _document(root: Path, filename: str) -> Any:
+    return json.loads(json.dumps(read_yaml(root, ".github/workflows/" + filename)))
+
+
+def _codes(root: Path) -> set[str]:
+    return {item.code for item in validate_workflows(root).findings}
+
+
+def test_the_pages_job_is_the_only_job_that_publishes(workflow_repository: Path) -> None:
+    """The reviewed configuration passes, and only ci.yml's pages job holds more than read access."""
+    assert validate_workflows(workflow_repository).findings == []
+    writers = []
+    for path in sorted((workflow_repository / ".github/workflows").glob("*.yml")):
+        for name, job in _document(workflow_repository, path.name)["jobs"].items():
+            if job.get("permissions", {"contents": "read"}) != {"contents": "read"}:
+                writers.append(f"{path.name}:{name}")
+    assert writers == ["ci.yml:pages"]
+    pages = _document(workflow_repository, "ci.yml")["jobs"]["pages"]
+    assert pages["needs"] == ["required"]
+    assert pages["permissions"] == {"pages": "write", "id-token": "write"}
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("permissions", {"pages": "write", "id-token": "write", "contents": "write"}),
+        ("permissions", {"pages": "write"}),
+        ("environment", {"name": "production"}),
+        ("if", "${{ always() }}"),
+        ("if", "github.ref == 'refs/heads/main'"),
+        ("needs", ["docs_main"]),
+        ("runs-on", "self-hosted"),
+        ("timeout-minutes", "60"),
+        ("continue-on-error", "true"),
+        ("env", {"TOKEN": "replacement"}),
+    ],
+)
+def test_the_pages_job_admits_no_other_authority_condition_or_runner(
+    workflow_repository: Path, key: str, value: object
+) -> None:
+    """Refuse each changed permission, environment, condition, dependency or runner of the real job."""
+    document = _document(workflow_repository, "ci.yml")
+    document["jobs"]["pages"][key] = value
+    (workflow_repository / ".github/workflows/ci.yml").write_text(json.dumps(document))
+    assert "workflow.pages" in _codes(workflow_repository)
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [
+        ("uses", "actions/deploy-pages@" + "0" * 40),
+        ("with", {"token": "replacement"}),
+        ("run", "make docs"),
+    ],
+)
+def test_the_pages_job_runs_only_the_pinned_deployment(
+    workflow_repository: Path, key: str, value: object
+) -> None:
+    """Refuse another deployment action, received inputs or a repository command in the real job."""
+    document = _document(workflow_repository, "ci.yml")
+    document["jobs"]["pages"]["steps"][0][key] = value
+    (workflow_repository / ".github/workflows/ci.yml").write_text(json.dumps(document))
+    assert "workflow.pages" in _codes(workflow_repository)
+
+
+@pytest.mark.parametrize(
+    ("key", "value"),
+    [("path", "."), ("retention-days", "90"), ("include-hidden-files", "true"), ("name", "other")],
+)
+def test_the_pages_upload_carries_exactly_the_built_site(
+    workflow_repository: Path, key: str, value: str
+) -> None:
+    """The read-only documentation job uploads only the site it built, for seven days."""
+    document = _document(workflow_repository, "ci.yml")
+    upload = document["jobs"]["docs_main"]["steps"][-1]
+    assert upload["uses"].startswith("actions/upload-pages-artifact@")
+    upload["with"][key] = value
+    (workflow_repository / ".github/workflows/ci.yml").write_text(json.dumps(document))
+    assert "action.pages" in _codes(workflow_repository)
+
+
+def test_no_other_job_or_workflow_deploys(workflow_repository: Path) -> None:
+    """A deployment step in another job, or the Pages job in another workflow, is refused."""
+    original = (workflow_repository / ".github/workflows/ci.yml").read_bytes()
+    document = _document(workflow_repository, "ci.yml")
+    document["jobs"]["docs_main"]["steps"].append(document["jobs"]["pages"]["steps"][0])
+    (workflow_repository / ".github/workflows/ci.yml").write_text(json.dumps(document))
+    assert "action.pages" in _codes(workflow_repository)
+    (workflow_repository / ".github/workflows/ci.yml").write_bytes(original)
+    docs = _document(workflow_repository, "docs.yml")
+    docs["jobs"]["pages"] = _document(workflow_repository, "ci.yml")["jobs"]["pages"]
+    (workflow_repository / ".github/workflows/docs.yml").write_text(json.dumps(docs))
+    assert {"workflow.jobs", "job.permissions"} <= _codes(workflow_repository)

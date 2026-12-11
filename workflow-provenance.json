@@ -32,6 +32,22 @@
       "license": "MIT",
       "license_blob_sha": "b50625eb63949013cae604b1cadd42cfa1eaf825",
       "source": "https://github.com/github/codeql-action/tree/915412ff23e8b7659517e607487dbeae018f2934"
+    },
+    {
+      "repository": "actions/upload-pages-artifact",
+      "version": "v5.0.0",
+      "commit": "fc324d3547104276b827a68afc52ff2a11cc49c9",
+      "license": "MIT",
+      "license_blob_sha": "ccc4ac8b6e5eeda13d2b9cf1f0154c9bc2c867c3",
+      "source": "https://github.com/actions/upload-pages-artifact/tree/fc324d3547104276b827a68afc52ff2a11cc49c9"
+    },
+    {
+      "repository": "actions/deploy-pages",
+      "version": "v5.0.1",
+      "commit": "368f82528645a54fb793d4d04e342629a3f51346",
+      "license": "MIT",
+      "license_blob_sha": "8c9e791c9fb1f1433344d07ca0dd6a426c243c0a",
+      "source": "https://github.com/actions/deploy-pages/tree/368f82528645a54fb793d4d04e342629a3f51346"
     }
   ],
   "bootstrap_artifact": {
