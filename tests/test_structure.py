@@ -102,3 +102,10 @@ def test_required_regular_directory_and_valid_ignore(tmp_path: Path) -> None:
     report = validate_structure(tmp_path)
     assert "directory.required" not in {item.code for item in report.findings}
     assert "private.ignore" not in {item.code for item in report.findings}
+
+
+def test_missing_maintainers_document_is_refused(tmp_path: Path) -> None:
+    """Refuse a checkout that does not name its maintainers and bus factor."""
+    init_repository(tmp_path)
+    findings = {(item.code, item.path) for item in validate_structure(tmp_path).findings}
+    assert ("file.unavailable", "MAINTAINERS.md") in findings

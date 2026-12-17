@@ -39,6 +39,7 @@ REQUIRED_PATHS = (
     "GOVERNANCE.md",
     "LICENSE",
     "LICENSES",
+    "MAINTAINERS.md",
     "Makefile",
     "NOTICE.md",
     "README.md",
