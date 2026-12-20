@@ -109,3 +109,10 @@ def test_missing_maintainers_document_is_refused(tmp_path: Path) -> None:
     init_repository(tmp_path)
     findings = {(item.code, item.path) for item in validate_structure(tmp_path).findings}
     assert ("file.unavailable", "MAINTAINERS.md") in findings
+
+
+def test_missing_security_insights_is_refused(tmp_path: Path) -> None:
+    """Refuse a checkout without its OpenSSF Security Insights document."""
+    init_repository(tmp_path)
+    findings = {(item.code, item.path) for item in validate_structure(tmp_path).findings}
+    assert ("file.unavailable", "SECURITY-INSIGHTS.yml") in findings
