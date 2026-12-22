@@ -30,7 +30,7 @@ def custom_licence(records: list[PackageRecord]) -> PackageRecord:
 def test_actual_record_shapes_and_custom_source_bindings(tmp_path: Path) -> None:
     """Read actual observations and accept a custom licence identity that keeps its text."""
     source, records = read_provenance(REPOSITORY)
-    assert source["python_version"] == "3.13.16"
+    assert source["python_version"] == "3.13.18"
     assert {row["name"] for row in records} >= {"ruff", "uv", "mypy", "jsonschema"}
     changed = custom_licence(records)
     (tmp_path / "dependency-provenance.json").write_text(json.dumps(source))
