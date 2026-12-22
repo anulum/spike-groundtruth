@@ -43,6 +43,7 @@ from manifest_schema import (
     pinned_bytes,
     validate_manifest,
 )
+from tests.native_process import CHILD_SECONDS
 
 SHAPE_CASES = Path(__file__).parent / "fixtures" / f"{SCHEMA_ID}.shape_cases.json"
 CASES = json.loads(SHAPE_CASES.read_text(encoding="utf-8"))["shape_cases"]
@@ -543,7 +544,7 @@ def test_the_tool_runs_as_a_program(tmp_path: Path) -> None:
         env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=CHILD_SECONDS,
         check=False,
     )
     assert result.returncode == EXIT_VALID, result.stderr

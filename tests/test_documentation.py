@@ -23,7 +23,7 @@ from groundtruth_validation.documentation import (
     render_markdown,
     validate_documentation,
 )
-from tests.native_process import run_isolated
+from tests.native_process import CHILD_SECONDS, run_isolated
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 ARCHIVE_DOI = "10.5281/zenodo.24993234"
@@ -96,7 +96,9 @@ def test_missing_and_invalid_source_text(tmp_path: Path) -> None:
     (tmp_path / "invalid.md").write_bytes(b"\xff")
     assert inspect_markdown(tmp_path, "invalid.md")[0].code == "docs.encoding"
     assert validate_documentation(tmp_path).exit_code == 3
-    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True, timeout=5)
+    subprocess.run(
+        ["git", "init", "-q", "-b", "main", str(tmp_path)], check=True, timeout=CHILD_SECONDS
+    )
     assert validate_documentation(tmp_path).exit_code == 3
 
 
@@ -121,7 +123,7 @@ def test_actual_empty_environment_lacks_renderer(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         check=True,
-        timeout=15,
+        timeout=CHILD_SECONDS,
     )
     assert build_site(tmp_path, tmp_path / "mkdocs.yml")[0].code == "docs.build_tool"
 

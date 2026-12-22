@@ -16,6 +16,7 @@ from pathlib import Path
 import pytest
 
 from groundtruth_validation.provenance import validate_notice, validate_provenance
+from tests.native_process import CHILD_SECONDS
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 
@@ -34,7 +35,9 @@ def source_repository(tmp_path: Path) -> Path:
     Path
         Actual Git repository, with no emulated command producer.
     """
-    subprocess.run(["git", "init", "-q", "-b", "main", str(tmp_path)], check=True, timeout=5)
+    subprocess.run(
+        ["git", "init", "-q", "-b", "main", str(tmp_path)], check=True, timeout=CHILD_SECONDS
+    )
     return tmp_path
 
 
@@ -51,7 +54,7 @@ def test_actual_maintained_source_through_cli() -> None:
         capture_output=True,
         text=True,
         check=False,
-        timeout=10,
+        timeout=CHILD_SECONDS,
     )
     assert result.returncode == 0, result.stdout
     assert json.loads(result.stdout)["gate"] == "source_provenance"
@@ -124,7 +127,7 @@ def test_invalid_invocation_stays_structured() -> None:
         capture_output=True,
         text=True,
         check=False,
-        timeout=10,
+        timeout=CHILD_SECONDS,
     )
     assert result.returncode == 4
     assert json.loads(result.stdout)["reasons"][0]["code"] == "cli.invalid"

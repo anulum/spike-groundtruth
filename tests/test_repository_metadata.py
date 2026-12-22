@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.native_process import run_isolated
+from tests.native_process import CHILD_SECONDS, run_isolated
 
 COMMAND = Path(__file__).resolve().parents[1] / "tools/check_repository_metadata.py"
 
@@ -39,7 +39,7 @@ def run_metadata(root: Path, *extra: str) -> subprocess.CompletedProcess[str]:
         [sys.executable, str(COMMAND), "--root", str(root), "--json", *extra],
         capture_output=True,
         text=True,
-        timeout=10,
+        timeout=CHILD_SECONDS,
         check=False,
     )
 
