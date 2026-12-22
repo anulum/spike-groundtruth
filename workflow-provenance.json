@@ -1,5 +1,5 @@
 {
-  "observed_utc": "2026-12-09T09:57:29.748116+00:00",
+  "observed_utc": "2026-12-22T21:18:18.082501+00:00",
   "actions": [
     {
       "repository": "actions/checkout",
@@ -27,19 +27,19 @@
     },
     {
       "repository": "github/codeql-action",
-      "version": "v4.39.5",
-      "commit": "915412ff23e8b7659517e607487dbeae018f2934",
+      "version": "v4.39.7",
+      "commit": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
       "license": "MIT",
       "license_blob_sha": "b50625eb63949013cae604b1cadd42cfa1eaf825",
-      "source": "https://github.com/github/codeql-action/tree/915412ff23e8b7659517e607487dbeae018f2934"
+      "source": "https://github.com/github/codeql-action/tree/536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
     },
     {
       "repository": "actions/upload-pages-artifact",
-      "version": "v5.0.0",
-      "commit": "fc324d3547104276b827a68afc52ff2a11cc49c9",
+      "version": "v5.0.1",
+      "commit": "184611a949513b20f61dfa428290541c8711cfdf",
       "license": "MIT",
       "license_blob_sha": "ccc4ac8b6e5eeda13d2b9cf1f0154c9bc2c867c3",
-      "source": "https://github.com/actions/upload-pages-artifact/tree/fc324d3547104276b827a68afc52ff2a11cc49c9"
+      "source": "https://github.com/actions/upload-pages-artifact/tree/184611a949513b20f61dfa428290541c8711cfdf"
     },
     {
       "repository": "actions/deploy-pages",
@@ -52,9 +52,9 @@
   ],
   "bootstrap_artifact": {
     "name": "uv-x86_64-unknown-linux-gnu.tar.gz",
-    "version": "0.13.4",
-    "source": "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-x86_64-unknown-linux-gnu.tar.gz",
-    "digest": "sha256:2b428396f12572d4429cf210ca234dd599a33b3af0958a4d5ed569d63e3f344f"
+    "version": "0.14.0",
+    "source": "https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz",
+    "digest": "sha256:5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
   },
   "codeql_bundle": {
     "version": "2.27.2",

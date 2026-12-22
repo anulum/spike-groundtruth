@@ -17,8 +17,8 @@ from groundtruth_validation.inputs import read_file, read_json
 from groundtruth_validation.report import Finding, Refusal, Report
 from groundtruth_validation.yaml_input import read_yaml
 
-POLICY_SHA256 = "e800c809309b3968405f16e845d8fcc2cc04c5f5ebe5bf3b454b968e13f09552"
-UPLOAD_PAGES = "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
+POLICY_SHA256 = "7071100d1d5001d82e4497ed4697929245b166ed1ce21399271ef6f965cfc0f5"
+UPLOAD_PAGES = "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf"
 DEPLOY_PAGES = "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
 #: The one job that publishes, exactly as reviewed: after the required gate, for a push to main only.
 PAGES_JOB: dict[str, object] = {
