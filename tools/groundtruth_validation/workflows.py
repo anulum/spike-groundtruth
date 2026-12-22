@@ -17,7 +17,7 @@ from groundtruth_validation.inputs import read_file, read_json
 from groundtruth_validation.report import Finding, Refusal, Report
 from groundtruth_validation.yaml_input import read_yaml
 
-POLICY_SHA256 = "7071100d1d5001d82e4497ed4697929245b166ed1ce21399271ef6f965cfc0f5"
+POLICY_SHA256 = "9159f726e957974bd5b9ddbbad0dde3efcfd890f29d3aa8120711eb1be27f911"
 UPLOAD_PAGES = "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf"
 DEPLOY_PAGES = "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
 #: The one job that publishes, exactly as reviewed: after the required gate, for a push to main only.
