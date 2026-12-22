@@ -178,6 +178,29 @@ def test_actual_installed_producer_mismatches() -> None:
     assert "installed.population" in {item.code for item in verify_installed(changed)}
 
 
+@pytest.mark.parametrize(
+    ("filename", "listed"),
+    [
+        ("tool-1.0.tar.gz", True),
+        ("tool-1.0-py3-none-any.whl", True),
+        ("tool-1.0-py3-none-linux_x86_64.whl", True),
+        ("tool-1.0-cp313-cp313-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", True),
+        ("tool-1.0-cp313-cp313-musllinux_1_2_x86_64.whl", False),
+        ("tool-1.0-cp313-cp313-manylinux_2_17_aarch64.whl", False),
+        ("tool-1.0-cp313-cp313-macosx_10_13_x86_64.whl", False),
+        ("tool-1.0-cp313-cp313-win_amd64.whl", False),
+    ],
+)
+def test_a_record_names_only_the_files_for_its_platform(filename: str, listed: bool) -> None:
+    """Accept the source archive and wheels for the recorded platform, and refuse all others."""
+    _, records = read_provenance(REPOSITORY)
+    lock = parse_lock((REPOSITORY / "requirements-dev.txt").read_bytes())
+    direct = parse_direct((REPOSITORY / "requirements-dev.in").read_bytes())
+    records[0]["allowed_artifacts"][0]["filename"] = filename
+    codes = [item.code for item in verify_records(records, lock, direct)]
+    assert codes == ([] if listed else ["dependency.platform"])
+
+
 @pytest.mark.parametrize("fault", ["population", "version", "producer", "artifact", "direct"])
 def test_lock_record_and_role_refusals(fault: str) -> None:
     """Refuse real source observations altered away from the exact lock and roles."""

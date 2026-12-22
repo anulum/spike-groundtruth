@@ -98,6 +98,17 @@ def verify_installed(records: list[PackageRecord]) -> list[Finding]:
     return findings
 
 
+def _fits_platform(filename: str) -> bool:
+    """Accept a source archive, or a wheel that runs on Linux x86-64 with the GNU C library."""
+    if not filename.endswith(".whl"):
+        return True
+    platforms = filename.removesuffix(".whl").rsplit("-", 1)[-1].split(".")
+    return any(
+        name == "any" or (name.startswith(("linux", "manylinux")) and name.endswith("_x86_64"))
+        for name in platforms
+    )
+
+
 def verify_records(
     records: list[PackageRecord],
     lock: dict[str, tuple[str, frozenset[str]]],
@@ -171,6 +182,14 @@ def verify_records(
                     "dependency.artifact",
                     "dependency-provenance.json",
                     "Release artifact does not match the hash lock and primary distribution source.",
+                )
+            )
+        if not all(_fits_platform(a["filename"]) for a in record["allowed_artifacts"]):
+            findings.append(
+                Finding(
+                    "dependency.platform",
+                    "dependency-provenance.json",
+                    "A listed release file is for another platform than the recorded one.",
                 )
             )
     return findings

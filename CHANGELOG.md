@@ -33,3 +33,4 @@ SPIKE-GROUNDTRUTH — repository governance and provenance
 - The CodeQL analyses use the command-line tool 2.27.7 instead of 2.27.2, which fixes GHSA-xxjw-29hm-5vc9. They download the Python bundle instead of the complete one.
 - The development interpreter moves from Python 3.13.16 to 3.13.18, the newest release of the 3.13 line.
 - The tests give their child processes 120 seconds, so a busy machine no longer fails them.
+- The dependency check refuses a release file for another platform than the receipt records. The lock keeps the hashes of every platform.
