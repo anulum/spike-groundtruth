@@ -37,3 +37,4 @@ SPIKE-GROUNDTRUTH — repository governance and provenance
 - The README, PRACTICES.md and COMPLIANCE.md state that the author reviews every change; they no longer promise an independent reader.
 - The not-found page of the documentation site finds its style, logo and links, the site map lists the pages, and no font is loaded from Google.
 - The dependency chain is up to date: the development lock moves jsonpointer to 3.13, types-jsonschema to 4.26.0.20261223, types-markdown to 3.11.4.20261223 and types-pyyaml to 6.0.12.20261223. The dependency receipt records what moved, and every pinned digest follows the changed files.
+- The dependency chain is up to date: the development lock moves python-discovery to 1.9.16. The dependency receipt records what moved, and every pinned digest follows the changed files.

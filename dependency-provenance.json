@@ -1,8 +1,8 @@
 {
-  "observed_utc": "2026-12-23T12:54:44.331860+00:00",
+  "observed_utc": "2026-12-23T17:08:34.436571+00:00",
   "scope": "development tooling only; no domain runtime dependency",
   "python_version": "3.13.18",
-  "lock_sha256": "43192243e01fb920e0d9493068bc136176a4bc0dc06cc3acff5e4f5a9e6574ce",
+  "lock_sha256": "06e6f372ebe2aa0c02fc7d1de275e9e0d0509da681b506b39cb966abca9be3d7",
   "artifact_semantics": "Exact primary PyPI artifacts admitted by own full hash lock. Own installed metadata and RECORD are observed installation identities, not assertions that a cache-built wheel is a publisher artifact.",
   "packages": [
     {
@@ -3117,31 +3117,31 @@
     },
     {
       "name": "python-discovery",
-      "version": "1.9.15",
-      "metadata_sha256": "2fc84ff45e3766b5069e4d2663768acfec7fd3866e1ef0122e6556d1615a2b06",
-      "record_sha256": "651ec8e18ee803587ba8022797bb5df89253b5b3f88faf4f3344004ab2e7aa42",
+      "version": "1.9.16",
+      "metadata_sha256": "e032fc229566a0be7c1ef56c21f12c378587d62e41faac4a517de61c78730f3c",
+      "record_sha256": "3694c01d4d9ca172bf342f75eb612668f6af7da5a3483f7c1d369edbdc74ceb2",
       "declared_license_expression": "MIT",
       "declared_license": null,
       "license_classifiers": [],
       "license_evidence": [
         {
-          "path": "python_discovery-1.9.15.dist-info/licenses/LICENSE",
+          "path": "python_discovery-1.9.16.dist-info/licenses/LICENSE",
           "sha256": "90e25e1faf2a4aaea8d95ee8e7f5738b052a1acc0c9c58068101f931a86bd588"
         }
       ],
       "installer": "uv",
-      "metadata_source": "https://pypi.org/pypi/python-discovery/1.9.15/json",
+      "metadata_source": "https://pypi.org/pypi/python-discovery/1.9.16/json",
       "allowed_artifacts": [
         {
-          "filename": "python_discovery-1.9.15-py3-none-any.whl",
-          "url": "https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl",
-          "sha256": "00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f",
+          "filename": "python_discovery-1.9.16-py3-none-any.whl",
+          "url": "https://files.pythonhosted.org/packages/29/0c/9b71d2541077e8cab9735cd25f9aa47e9e5f3e663d0412335bfc6b29a649/python_discovery-1.9.16-py3-none-any.whl",
+          "sha256": "9223903b3c5170eeeef83a545acdcb3ded286c1e6907a114b1d6d7d60b48156a",
           "kind": "bdist_wheel"
         },
         {
-          "filename": "python_discovery-1.9.15.tar.gz",
-          "url": "https://files.pythonhosted.org/packages/bb/5b/1d6f44ff97f88e99aa3aded23f86bf39b31344f5264624075d9e460a780c/python_discovery-1.9.15.tar.gz",
-          "sha256": "8d15f34d9132be6d6c9aa3293f46a793341172c5f12aeefd591daa3adcc61d12",
+          "filename": "python_discovery-1.9.16.tar.gz",
+          "url": "https://files.pythonhosted.org/packages/f2/a7/fd55dee5ed8ba34c112bb3a166e75ff20a1176781bd32af3d412bd92e7d6/python_discovery-1.9.16.tar.gz",
+          "sha256": "e47994a5ee081f7e59bd697f239a786720db74728989c6c5c42ffa17d145712f",
           "kind": "sdist"
         }
       ],
