@@ -35,3 +35,4 @@ SPIKE-GROUNDTRUTH — repository governance and provenance
 - The tests give their child processes 120 seconds, so a busy machine no longer fails them.
 - The dependency check refuses a release file for another platform than the receipt records. The lock keeps the hashes of every platform.
 - The README, PRACTICES.md and COMPLIANCE.md state that the author reviews every change; they no longer promise an independent reader.
+- The not-found page of the documentation site finds its style, logo and links, the site map lists the pages, and no font is loaded from Google.

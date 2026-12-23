@@ -7,12 +7,14 @@
 # SPIKE-GROUNDTRUTH — repository configuration
 
 site_name: SPIKE-GROUNDTRUTH
+site_url: https://anulum.github.io/spike-groundtruth/
 site_description: Local repository validation tooling for synthetic stimulus development.
 docs_dir: docs
 site_dir: .tool-cache/site
 strict: true
 theme:
   name: material
+  font: false
   logo: assets/anulum_logo.png
 copyright: Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
 nav:

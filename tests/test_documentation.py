@@ -9,9 +9,11 @@
 """Exercise actual Markdown, links, projections and the real strict site renderer."""
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -48,6 +50,22 @@ def test_actual_strict_native_documentation_through_cli() -> None:
     assert result.returncode == 0, result.stdout
     assert json.loads(result.stdout)["reasons"] == []
     assert (REPOSITORY / ".tool-cache/site/validation-tooling/index.html").is_file()
+
+
+def test_the_not_found_page_finds_its_files_at_the_published_address() -> None:
+    """Follow every link of the not-found page, which the host serves for an address at any depth."""
+    assert build_site(REPOSITORY, REPOSITORY / "mkdocs.yml") == []
+    site = REPOSITORY / ".tool-cache/site"
+    page = (site / "404.html").read_text(encoding="utf-8")
+    links = [urlsplit(link).path for link in re.findall(r'(?:href|src)="(/[^/"][^"]*)"', page)]
+    assert links
+    assert [link for link in links if not link.startswith("/spike-groundtruth/")] == []
+    assert [
+        link for link in links if not (site / link.removeprefix("/spike-groundtruth/")).exists()
+    ] == []
+    assert "fonts.googleapis.com" not in page
+    index = "<loc>https://anulum.github.io/spike-groundtruth/</loc>"
+    assert index in (site / "sitemap.xml").read_text(encoding="utf-8")
 
 
 def test_actual_rendered_links_and_invisible_notice(tmp_path: Path) -> None:
