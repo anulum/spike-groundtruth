@@ -34,3 +34,4 @@ SPIKE-GROUNDTRUTH — repository governance and provenance
 - The development interpreter moves from Python 3.13.16 to 3.13.18, the newest release of the 3.13 line.
 - The tests give their child processes 120 seconds, so a busy machine no longer fails them.
 - The dependency check refuses a release file for another platform than the receipt records. The lock keeps the hashes of every platform.
+- The README, PRACTICES.md and COMPLIANCE.md state that the author reviews every change; they no longer promise an independent reader.
